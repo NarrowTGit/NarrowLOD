@@ -1,0 +1,53 @@
+# NarrowLOD
+
+![NarrowLOD icon](src/main/resources/narrowlod_logo.png)
+
+Smoother FPS for big modpacks, with fixes for TaCZ and KubeJS.
+
+NarrowLOD skips work you would never notice: things too far away to see, and work other mods repeat every
+frame for no reason. It is made for heavy NeoForge modpacks and runs alongside Sodium, ImmediatelyFast,
+ModernFix and similar mods. It never hides players and never changes render distance, textures or lighting.
+
+- **Minecraft:** 1.21.1
+- **Loader:** NeoForge 21.1 or newer
+- **Download:** CurseForge (link coming soon)
+
+## Features
+
+**Client (better FPS)**
+- Far dropped items, XP orbs and falling blocks are not drawn; mid-range dropped items use one simple model.
+- Distant mobs update every other tick, and a mob draw limit skips the farthest mobs in crowded areas.
+
+**For the TaCZ (Timeless and Classics Zero) mod**
+- Guns held by far-away players and mobs are not drawn.
+- Gun models and first-person arms are built with far less overhead. They look identical.
+
+**For the KubeJS mod**
+- KubeJS's outline feature no longer copies and wipes screen buffers on frames where nothing is outlined.
+
+**Server and world**
+- Falling blocks frozen mid-air outside the simulation distance are landed where they would have fallen.
+- For the Project Vibrant Journeys mod: frozen icicles are broken, as they would have shattered on landing.
+
+Every feature can be turned off or tuned in `config/narrowlod-client.toml` and `config/narrowlod-common.toml`.
+Features for a specific mod only switch on when that mod is installed.
+
+## Building
+
+You need JDK 21. Then run:
+
+```
+sh gradlew build       (macOS / Linux)
+gradlew.bat build      (Windows)
+```
+
+The jar is written to `build/libs/`. TaCZ and KubeJS are downloaded from Modrinth at build time for compiling
+only; they are not bundled.
+
+## License
+
+NarrowLOD is made by NarrowT and licensed under the [GNU GPL-3.0](LICENSE).
+
+Parts of the TaCZ compatibility code are based on [TaCZ (Timeless and Classics Zero)](https://modrinth.com/mod/tacz),
+which is also GPL-3.0. See [NOTICE.txt](NOTICE.txt). NarrowLOD is not made by or affiliated with the TaCZ,
+KubeJS or Project Vibrant Journeys teams.

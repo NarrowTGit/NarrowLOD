@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.kubejsmixin",
+  "plugin": "com.kk420.distantlod.kubejsmixin.KubeJSMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KubeJSHighlightMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

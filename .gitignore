@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+out/
+run/
+runs/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Local build output from build.bat
+build-log.txt
+build-done.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local helper scripts and their output (not part of the project)
+build.bat
+check-git.bat
+git-check.txt
+push-to-github.bat
+git-push-log.txt

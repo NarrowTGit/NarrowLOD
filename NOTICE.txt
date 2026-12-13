@@ -1,0 +1,13 @@
+NarrowLOD
+Copyright (C) 2026 NarrowT
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License (the LICENSE file) for more details.
+
+Parts of the TaCZ compatibility code (com/kk420/distantlod/tacz/TaczFastCube.java and the
+taczmixin package) are based on TaCZ (Timeless and Classics Zero), which is licensed under
+GPL-3.0-only: https://modrinth.com/mod/tacz

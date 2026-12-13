@@ -1,0 +1,63 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = mod_group_id
+
+base { archivesName = mod_id }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    // Modrinth's Maven, used only for the optional mods NarrowLOD has compatibility code for.
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // TaCZ (Timeless and Classics Zero) 1.2.0-hotfix2, compile-time only, for the optional TaCZ compatibility mixins.
+    compileOnly 'maven.modrinth:SzzJttH8:ynVt8gti'
+    // KubeJS 2101.7.2-build.381, compile-time only, for the optional KubeJS compatibility mixin.
+    compileOnly 'maven.modrinth:kubejs:GDXCpKlp'
+}
+
+tasks.withType(ProcessResources).configureEach {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties props
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Ship the GPL-3.0 license text inside the jar, as the license requires.
+tasks.named('jar') {
+    from(rootProject.file('LICENSE')) {
+        rename { 'LICENSE_narrowlod' }
+    }
+    from(rootProject.file('NOTICE.txt')) {
+        rename { 'NOTICE_narrowlod.txt' }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.taczmixin",
+  "plugin": "com.kk420.distantlod.taczmixin.TaczMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TaczBedrockCubeBoxMixin",
+    "TaczBedrockCubePerFaceMixin",
+    "TaczArmStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

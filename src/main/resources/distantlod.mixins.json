@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "EntityRenderDispatcherMixin",
+    "ItemEntityRendererMixin",
+    "ClientLevelMixin",
+    "TaczHeldGunMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
