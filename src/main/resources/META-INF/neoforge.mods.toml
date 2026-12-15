@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="NarrowT"
 logoFile="narrowlod_logo.png"
-description='''NarrowT's FPS tweaks. Client:  hides far dropped items, falling blocks and XP orbs, draws mid-range dropped items with a single model, ticks distant mobs less often, caps how many mobs are drawn at once, skips TaCZ guns held by far-away players and mobs, and draws TaCZ gun models and arms with less overhead (TaCZ compatibility), and skips KubeJS's highlight depth copy on frames where nothing is highlighted (KubeJS compatibility). Players are always drawn. World/server: falling blocks frozen mid-air outside simulation distance are placed where they would land, and frozen Project Vibrant Journeys icicles are broken (Project Vibrant Journeys compatibility).'''
+description='''NarrowT's FPS tweaks. Client:  hides far dropped items, falling blocks and XP orbs, draws mid-range dropped items with a single model, ticks distant mobs less often, caps how many mobs are drawn at once, skips TaCZ guns held by far-away players and mobs, and draws TaCZ gun models and arms with less overhead (TaCZ compatibility), and skips KubeJS's highlight depth copy on frames where nothing is highlighted (KubeJS compatibility). With TaCZ Tweaks installed, its replacement bullet hit detection is turned off so bullets use TaCZ's own (TaCZ Tweaks compatibility; bundles MixinSquared). Players are always drawn. World/server: falling blocks frozen mid-air outside simulation distance are placed where they would land, and frozen Project Vibrant Journeys icicles are broken (Project Vibrant Journeys compatibility).'''
 
 [[mixins]]
 config="distantlod.mixins.json"

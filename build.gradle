@@ -33,6 +33,11 @@ repositories {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    // MixinSquared, bundled inside NarrowLOD, lets NarrowLOD turn off specific mixins from other mods (see TaczTweaksBulletFix).
+    exclusiveContent {
+        forRepository { maven { name = 'Bawnorton'; url = 'https://maven.bawnorton.com/releases' } }
+        filter { includeGroup 'com.github.bawnorton.mixinsquared' }
+    }
 }
 
 dependencies {
@@ -40,6 +45,14 @@ dependencies {
     compileOnly 'maven.modrinth:SzzJttH8:ynVt8gti'
     // KubeJS 2101.7.2-build.381, compile-time only, for the optional KubeJS compatibility mixin.
     compileOnly 'maven.modrinth:kubejs:GDXCpKlp'
+    // MixinSquared 0.3.9 (MIT), bundled with jar-in-jar so players don't need to install it.
+    compileOnly 'com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.9'
+    jarJar(implementation('com.github.bawnorton.mixinsquared:mixinsquared-neoforge')) {
+        version {
+            strictly '[0.3.9,)'
+            prefer '0.3.9'
+        }
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {

@@ -2,7 +2,7 @@
 
 ![NarrowLOD icon](src/main/resources/narrowlod_logo.png)
 
-Smoother FPS for big modpacks, with fixes for TaCZ and KubeJS.
+Smoother FPS for big modpacks, with fixes for TaCZ, TaCZ Tweaks and KubeJS.
 
 NarrowLOD skips work you would never notice: things too far away to see, and work other mods repeat every
 frame for no reason. It is made for heavy NeoForge modpacks and runs alongside Sodium, ImmediatelyFast,
@@ -25,6 +25,11 @@ ModernFix and similar mods. It never hides players and never changes render dist
 **For the KubeJS mod**
 - KubeJS's outline feature no longer copies and wipes screen buffers on frames where nothing is outlined.
 
+**For the TaCZ Tweaks mod**
+- TaCZ Tweaks' replacement bullet hit detection (its raytracer) is turned off, so bullets use TaCZ's own and only hit
+  what you aim at, at every distance. TaCZ Tweaks' other features keep working. Toggle:
+  `taczTweaksUseTaczHitDetection` in `narrowlod-common.toml` (needs a restart).
+
 **Server and world**
 - Falling blocks frozen mid-air outside the simulation distance are landed where they would have fallen.
 - For the Project Vibrant Journeys mod: frozen icicles are broken, as they would have shattered on landing.
@@ -42,12 +47,13 @@ gradlew.bat build      (Windows)
 ```
 
 The jar is written to `build/libs/`. TaCZ and KubeJS are downloaded from Modrinth at build time for compiling
-only; they are not bundled.
+only; they are not bundled. MixinSquared (MIT) is downloaded and bundled inside the jar; NarrowLOD uses it to turn
+off TaCZ Tweaks' raytracer mixins.
 
 ## License
 
 NarrowLOD is made by NarrowT and licensed under the [GNU GPL-3.0](LICENSE).
 
 Parts of the TaCZ compatibility code are based on [TaCZ (Timeless and Classics Zero)](https://modrinth.com/mod/tacz),
-which is also GPL-3.0. See [NOTICE.txt](NOTICE.txt). NarrowLOD is not made by or affiliated with the TaCZ,
-KubeJS or Project Vibrant Journeys teams.
+which is also GPL-3.0. It bundles [MixinSquared](https://github.com/Bawnorton/MixinSquared) (MIT). See [NOTICE.txt](NOTICE.txt).
+NarrowLOD is not made by or affiliated with the TaCZ, TaCZ Tweaks, KubeJS or Project Vibrant Journeys teams.

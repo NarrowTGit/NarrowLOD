@@ -25,6 +25,13 @@ public final class ServerConfig {
             .comment("Most falling blocks settled per tick, so a big backlog never causes a lag spike.")
             .defineInRange("settleMaxPerTick", 32, 1, 1024);
 
+    @SuppressWarnings("unused") // read straight from the file at startup by compat.TaczTweaksBulletFix, before configs load
+    private static final ModConfigSpec.BooleanValue TACZ_TWEAKS_HIT_DETECTION = B
+            .comment("For the TaCZ Tweaks mod: turn off TaCZ Tweaks' replacement bullet hit detection (its raytracer) so bullets",
+                     "use TaCZ's own, which registers hits and headshots correctly at every distance. TaCZ Tweaks' other",
+                     "features keep working. Takes effect after a game restart. Has no effect if TaCZ Tweaks is not installed.")
+            .define("taczTweaksUseTaczHitDetection", true);
+
     public static final ModConfigSpec SPEC = B.build();
 
     public static volatile boolean settle = true;
