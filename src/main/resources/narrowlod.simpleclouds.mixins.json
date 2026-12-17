@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.simplecloudsmixin",
+  "plugin": "com.kk420.distantlod.simplecloudsmixin.SimpleCloudsMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SimpleCloudsSeasonalSnowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

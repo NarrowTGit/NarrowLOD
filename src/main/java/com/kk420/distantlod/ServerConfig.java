@@ -24,6 +24,12 @@ public final class ServerConfig {
     private static final ModConfigSpec.IntValue MAX_PER_TICK = B
             .comment("Most falling blocks settled per tick, so a big backlog never causes a lag spike.")
             .defineInRange("settleMaxPerTick", 32, 1, 1024);
+    private static final ModConfigSpec.BooleanValue SC_SEASONAL_SNOW = B
+            .comment("For the Simple Clouds mod (with Serene Seasons): with Simple Clouds' localized weather on, Simple Clouds places",
+                     "snow itself but only where the biome normally gets snow, so plains and other temperate biomes stay bare",
+                     "all winter. When true, it uses Serene Seasons' seasonal temperature instead, so winter snow sticks.",
+                     "Has no effect unless both Simple Clouds and Serene Seasons are installed.")
+            .define("simpleCloudsSeasonalSnow", true);
 
     @SuppressWarnings("unused") // read straight from the file at startup by compat.TaczTweaksBulletFix, before configs load
     private static final ModConfigSpec.BooleanValue TACZ_TWEAKS_HIT_DETECTION = B
@@ -38,6 +44,7 @@ public final class ServerConfig {
     public static volatile boolean breakFallables = true;
     public static volatile int scanInterval = 100;
     public static volatile int maxPerTick = 32;
+    public static volatile boolean simpleCloudsSeasonalSnow = true;
 
     private ServerConfig() {}
 
@@ -49,5 +56,6 @@ public final class ServerConfig {
         breakFallables = BREAK_FALLABLES.get();
         scanInterval = SCAN_INTERVAL.get();
         maxPerTick = MAX_PER_TICK.get();
+        simpleCloudsSeasonalSnow = SC_SEASONAL_SNOW.get();
     }
 }

@@ -2,7 +2,7 @@
 
 ![NarrowLOD icon](src/main/resources/narrowlod_logo.png)
 
-Smoother FPS for big modpacks, with fixes for TaCZ, TaCZ Tweaks and KubeJS.
+Smoother FPS for big modpacks, with fixes for TaCZ, TaCZ Tweaks, KubeJS and Simple Clouds.
 
 NarrowLOD skips work you would never notice: things too far away to see, and work other mods repeat every
 frame for no reason. It is made for heavy NeoForge modpacks and runs alongside Sodium, ImmediatelyFast,
@@ -29,6 +29,11 @@ ModernFix and similar mods. It never hides players and never changes render dist
 - TaCZ Tweaks' replacement bullet hit detection (its raytracer) is turned off, so bullets use TaCZ's own and only hit
   what you aim at, at every distance. TaCZ Tweaks' other features keep working. Toggle:
   `taczTweaksUseTaczHitDetection` in `narrowlod-common.toml` (needs a restart).
+
+**For the Simple Clouds mod (with Serene Seasons)**
+- With Simple Clouds' localized weather on, winter snow now sticks in temperate biomes like plains. Simple Clouds
+  places snow itself but only checks the biome's normal weather; NarrowLOD makes it use Serene Seasons' seasonal
+  temperature. Toggle: `simpleCloudsSeasonalSnow` in `narrowlod-common.toml`.
 
 **Server and world**
 - Falling blocks frozen mid-air outside the simulation distance are landed where they would have fallen.
