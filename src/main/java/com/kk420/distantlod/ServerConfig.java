@@ -36,6 +36,13 @@ public final class ServerConfig {
                      "biomes only ever get rain. When true, it uses Serene Seasons' seasonal temperature instead, so winter snow sticks.",
                      "Has no effect unless both Project Atmosphere and Serene Seasons are installed.")
             .define("projectAtmosphereSeasonalSnow", true);
+    private static final ModConfigSpec.BooleanValue SRM_LOCAL_WEATHER_SNOW = B
+            .comment("For the Snow! Real Magic mod (with Simple Clouds): Snow! Real Magic only piles up snow while the whole world",
+                     "is raining, but Simple Clouds' localized weather keeps the world-wide weather clear and only snows under its",
+                     "clouds, so snow never builds up. Snow! Real Magic also turns off the vanilla snow build-up that Simple Clouds",
+                     "relies on. When true, Snow! Real Magic piles up snow wherever Simple Clouds says it is raining or snowing.",
+                     "Has no effect unless both Snow! Real Magic and Simple Clouds are installed.")
+            .define("snowRealMagicLocalWeatherSnow", true);
 
     @SuppressWarnings("unused") // read straight from the file at startup by compat.TaczTweaksBulletFix, before configs load
     private static final ModConfigSpec.BooleanValue TACZ_TWEAKS_HIT_DETECTION = B
@@ -52,6 +59,7 @@ public final class ServerConfig {
     public static volatile int maxPerTick = 32;
     public static volatile boolean simpleCloudsSeasonalSnow = true;
     public static volatile boolean projectAtmosphereSeasonalSnow = true;
+    public static volatile boolean snowRealMagicLocalWeatherSnow = true;
 
     private ServerConfig() {}
 
@@ -65,5 +73,6 @@ public final class ServerConfig {
         maxPerTick = MAX_PER_TICK.get();
         simpleCloudsSeasonalSnow = SC_SEASONAL_SNOW.get();
         projectAtmosphereSeasonalSnow = PA_SEASONAL_SNOW.get();
+        snowRealMagicLocalWeatherSnow = SRM_LOCAL_WEATHER_SNOW.get();
     }
 }

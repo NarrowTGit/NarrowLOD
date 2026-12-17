@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.snowrealmagicmixin",
+  "plugin": "com.kk420.distantlod.snowrealmagicmixin.SnowRealMagicMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SnowRealMagicLocalWeatherMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
