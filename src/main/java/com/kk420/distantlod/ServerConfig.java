@@ -30,6 +30,12 @@ public final class ServerConfig {
                      "all winter. When true, it uses Serene Seasons' seasonal temperature instead, so winter snow sticks.",
                      "Has no effect unless both Simple Clouds and Serene Seasons are installed.")
             .define("simpleCloudsSeasonalSnow", true);
+    private static final ModConfigSpec.BooleanValue PA_SEASONAL_SNOW = B
+            .comment("For the Project Atmosphere mod (with Serene Seasons): when Project Atmosphere runs the weather, it places snow",
+                     "itself but decides whether it is snowing from the biome's normal temperature, so plains and other temperate",
+                     "biomes only ever get rain. When true, it uses Serene Seasons' seasonal temperature instead, so winter snow sticks.",
+                     "Has no effect unless both Project Atmosphere and Serene Seasons are installed.")
+            .define("projectAtmosphereSeasonalSnow", true);
 
     @SuppressWarnings("unused") // read straight from the file at startup by compat.TaczTweaksBulletFix, before configs load
     private static final ModConfigSpec.BooleanValue TACZ_TWEAKS_HIT_DETECTION = B
@@ -45,6 +51,7 @@ public final class ServerConfig {
     public static volatile int scanInterval = 100;
     public static volatile int maxPerTick = 32;
     public static volatile boolean simpleCloudsSeasonalSnow = true;
+    public static volatile boolean projectAtmosphereSeasonalSnow = true;
 
     private ServerConfig() {}
 
@@ -57,5 +64,6 @@ public final class ServerConfig {
         scanInterval = SCAN_INTERVAL.get();
         maxPerTick = MAX_PER_TICK.get();
         simpleCloudsSeasonalSnow = SC_SEASONAL_SNOW.get();
+        projectAtmosphereSeasonalSnow = PA_SEASONAL_SNOW.get();
     }
 }

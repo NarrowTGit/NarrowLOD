@@ -8,7 +8,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="NarrowT"
 logoFile="narrowlod_logo.png"
-description='''NarrowT's FPS tweaks. Client:  hides far dropped items, falling blocks and XP orbs, draws mid-range dropped items with a single model, ticks distant mobs less often, caps how many mobs are drawn at once, skips TaCZ guns held by far-away players and mobs, and draws TaCZ gun models and arms with less overhead (TaCZ compatibility), and skips KubeJS's highlight depth copy on frames where nothing is highlighted (KubeJS compatibility). With TaCZ Tweaks installed, its replacement bullet hit detection is turned off so bullets use TaCZ's own (TaCZ Tweaks compatibility; bundles MixinSquared). Players are always drawn. World/server: with Simple Clouds' localized weather and Serene Seasons, winter snow now sticks in temperate biomes like plains (Simple Clouds + Serene Seasons compatibility); falling blocks frozen mid-air outside simulation distance are placed where they would land, and frozen Project Vibrant Journeys icicles are broken (Project Vibrant Journeys compatibility).'''
+description='''NarrowT's FPS tweaks. Client:  hides far dropped items, falling blocks and XP orbs, draws mid-range dropped items with a single model, ticks distant mobs less often, caps how many mobs are drawn at once, skips TaCZ guns held by far-away players and mobs, and draws TaCZ gun models and arms with less overhead (TaCZ compatibility), and skips KubeJS's highlight depth copy on frames where nothing is highlighted (KubeJS compatibility). With TaCZ Tweaks installed, its replacement bullet hit detection is turned off so bullets use TaCZ's own (TaCZ Tweaks compatibility; bundles MixinSquared). Players are always drawn. World/server: with Simple Clouds' or Project Atmosphere's localized weather and Serene Seasons, winter snow now sticks in temperate biomes like plains (Simple Clouds, Project Atmosphere and Serene Seasons compatibility); falling blocks frozen mid-air outside simulation distance are placed where they would land, and frozen Project Vibrant Journeys icicles are broken (Project Vibrant Journeys compatibility).'''
 
 [[mixins]]
 config="distantlod.mixins.json"
@@ -24,6 +24,10 @@ config="narrowlod.kubejs.mixins.json"
 # Simple Clouds + Serene Seasons compatibility mixin; only applied when both are installed.
 [[mixins]]
 config="narrowlod.simpleclouds.mixins.json"
+
+# Project Atmosphere + Serene Seasons compatibility mixin; only applied when both are installed.
+[[mixins]]
+config="narrowlod.projectatmosphere.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

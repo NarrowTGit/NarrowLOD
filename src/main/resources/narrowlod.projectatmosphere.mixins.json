@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.kk420.distantlod.projectatmospheremixin",
+  "plugin": "com.kk420.distantlod.projectatmospheremixin.ProjectAtmosphereMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ProjectAtmosphereSeasonalSnowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
